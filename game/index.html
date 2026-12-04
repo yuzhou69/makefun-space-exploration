@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starward Cartographer — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+  <!-- Top HUD bar: resources, survey progress, mission clock. -->
+  <div id="hud">
+    <div id="topbar">
+      <div class="brand">✦ STARWARD CARTOGRAPHER</div>
+      <div class="meter">
+        <span class="meter-label">FUEL</span>
+        <div class="bar"><div id="fuel-bar" class="fill fuel"></div></div>
+        <span id="fuel-text" class="meter-value">100</span>
+      </div>
+      <div class="meter">
+        <span class="meter-label">HULL</span>
+        <div class="bar"><div id="hull-bar" class="fill hull"></div></div>
+        <span id="hull-text" class="meter-value">100</span>
+      </div>
+      <div class="stat"><span class="stat-label">MINERALS</span><span id="minerals-text" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">SURVEY</span><span id="survey-text" class="stat-value">0 / 7</span></div>
+      <div class="stat"><span class="stat-label">TIME</span><span id="clock-text" class="stat-value">00:00</span></div>
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score-text" class="stat-value">0</span></div>
+    </div>
+    <div id="objective">Survey all 7 worlds, then return to Meridian Station.</div>
+
+    <!-- Discovery log, right side. -->
+    <div id="log-panel">
+      <div id="log-header">▤ DISCOVERY LOG <span id="log-count">0</span></div>
+      <div id="log-list"></div>
+    </div>
+
+    <!-- Selected world card, bottom-left. -->
+    <div id="planet-card" class="hidden">
+      <div id="planet-name">—</div>
+      <div id="planet-kind">—</div>
+      <div id="planet-blurb">—</div>
+      <div id="planet-status">○ UNSURVEYED</div>
+    </div>
+
+    <!-- Context action, bottom-centre. -->
+    <div id="action-bar">
+      <button id="action-button" type="button">— NO ACTION —</button>
+      <div id="action-hint">Fly to a world or the station</div>
+    </div>
+
+    <!-- Controls reminder, bottom-right. -->
+    <div id="controls-hint">
+      WASD / ←↑→↓ thrust &nbsp;·&nbsp; Click: set course &nbsp;·&nbsp; E scan &nbsp;·&nbsp; Space mine &nbsp;·&nbsp; F refuel &nbsp;·&nbsp; P pause &nbsp;·&nbsp; M mute
+    </div>
+
+    <!-- Big centre banner for discoveries. -->
+    <div id="banner">
+      <div id="banner-title"></div>
+      <div id="banner-sub"></div>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+
+  <!-- Title screen. -->
+  <div id="screen-title" class="screen">
+    <div class="screen-inner">
+      <div class="kicker">AURELIA REACH · YEAR 2187</div>
+      <h1>STARWARD<br>CARTOGRAPHER</h1>
+      <p class="tagline">Pilot the survey ship <b>SS Meridian</b> across an uncharted star system.
+        Scan all <b>7 worlds</b>, mine their minerals, mind your fuel — and bring the chart home.</p>
+      <button id="start-button" type="button">▶ &nbsp;LAUNCH MISSION</button>
+      <div class="howto">
+        <div><b>WASD / arrows</b> — thrust &nbsp;·&nbsp; <b>Click</b> — set autopilot course</div>
+        <div><b>E</b> — scan a world &nbsp;·&nbsp; <b>Space</b> — mine a surveyed world</div>
+        <div><b>F</b> — refuel at Meridian Station (costs 12 minerals) &nbsp;·&nbsp; <b>P</b> — pause</div>
+        <div class="warning">Fuel runs out far from home and the mission is lost. Asteroids hurt.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause screen. -->
+  <div id="screen-paused" class="screen hidden">
+    <div class="screen-inner">
+      <h2>❚❚ PAUSED</h2>
+      <p class="tagline">The chart waits. Press <b>P</b> to resume, or <b>R</b> to restart the mission.</p>
+    </div>
+  </div>
+
+  <!-- Mission complete screen. -->
+  <div id="screen-won" class="screen hidden">
+    <div class="screen-inner">
+      <div class="kicker">MISSION COMPLETE</div>
+      <h2>THE CHART IS DELIVERED</h2>
+      <p class="tagline">All seven worlds of Aurelia Reach are mapped. The Meridian's crew
+        will navigate by your survey for a generation.</p>
+      <div class="score-table">
+        <div><span>Worlds surveyed</span><b id="win-survey">7 / 7 worlds</b></div>
+        <div><span>Minerals banked</span><b id="win-minerals">0</b></div>
+        <div><span>Mission time</span><b id="win-time">00:00</b></div>
+        <div><span>Time bonus</span><b id="win-bonus">+0</b></div>
+        <div class="total"><span>FINAL SCORE</span><b id="win-score">0</b></div>
+      </div>
+      <button id="again-button" type="button">↻ &nbsp;FLY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- Mission failed screen. -->
+  <div id="screen-lost" class="screen hidden">
+    <div class="screen-inner">
+      <div class="kicker">MISSION FAILED</div>
+      <h2 id="lose-reason">Hull destroyed.</h2>
+      <p class="tagline"><span id="lose-survey">0 / 7 worlds surveyed</span> · <span id="lose-minerals">0 minerals banked</span><br>
+        The Reach keeps its secrets — for now.</p>
+      <button id="retry-button" type="button">↻ &nbsp;TRY AGAIN</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
